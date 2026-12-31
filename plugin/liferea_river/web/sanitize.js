@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Brett Viren
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Turns the untrusted HTML of a feed into safe DOM nodes.
 //
 // The markup is parsed into an inert document, and what is known to be

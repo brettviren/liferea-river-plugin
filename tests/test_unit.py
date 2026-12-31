@@ -1,12 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Tests that need neither Liferea nor GTK: python3 -m unittest discover tests"""
 
 import base64
 import http.client
+import io
 import json
 import pathlib
 import sqlite3
 import stat
 import sys
+import tarfile
 import tempfile
 import unittest
 
@@ -219,6 +224,20 @@ class ServerTest(Case):
         self.assertIn(b"<svg", self.ask("GET", "/favicon/../abc")[1])
         for path in ("/../config.py", "/%2e%2e/config.py", "/nope", "/api/nope", "/web/index.html"):
             self.assertEqual(self.ask("GET", path)[0], 404, path)
+
+    def test_source_is_offered(self):
+        self.serve()
+        self.assertIn(b'href="source.tar.gz"', self.ask("GET", "/")[1])
+        status, body, _ = self.ask("GET", "/source.tar.gz")
+        self.assertEqual(status, 200)
+        with tarfile.open(fileobj=io.BytesIO(body)) as archive:
+            names = archive.getnames()
+            licence = archive.extractfile("liferea-river/LICENSE").read()
+        self.assertIn(b"AFFERO GENERAL PUBLIC LICENSE", licence)
+        package = pathlib.Path(__file__).parents[1] / "plugin"
+        self.assertEqual(sorted(names), sorted(["liferea-river/LICENSE"] + [
+            f"liferea-river/{f.relative_to(package)}" for f in package.rglob("*")
+            if f.is_file() and "__pycache__" not in f.parts]))
 
     def test_other_sites_are_kept_out(self):
         self.serve()

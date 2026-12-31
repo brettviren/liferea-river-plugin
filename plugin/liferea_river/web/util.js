@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Brett Viren
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // DOM, HTTP and date helpers.
 
 export const $ = id => document.getElementById(id);

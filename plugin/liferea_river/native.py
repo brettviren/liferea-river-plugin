@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Calls into the running Liferea process.
 
 The API Liferea publishes to plugins cannot look up feed list nodes or change

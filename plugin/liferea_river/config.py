@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Server settings (an INI file) and the web UI's preferences (a JSON file)."""
 
 import configparser

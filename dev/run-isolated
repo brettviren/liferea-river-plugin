@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Run Liferea with this plugin on synthetic feeds, apart from your own
 # profile, settings, session bus and running Liferea.
 #

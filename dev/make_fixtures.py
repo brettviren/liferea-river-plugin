@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Write a set of synthetic feeds, plus an OPML feed list naming them.
 
     make_fixtures.py OUTDIR BASEURL

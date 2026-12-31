@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Brett Viren
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Start-up, navigation, the toolbar and the keyboard.
 
 import {$, attempt, countText, get, h, notice, post, shortDate} from './util.js';

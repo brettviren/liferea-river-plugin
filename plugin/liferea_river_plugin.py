@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """River: read your Liferea feeds in the browser, the Google Reader way.
 
 This file ties the server in the liferea_river package to Liferea: starting

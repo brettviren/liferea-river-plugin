@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Read-only queries on Liferea's database.
 
 Liferea keeps the database in WAL mode, so reading neither blocks it nor is

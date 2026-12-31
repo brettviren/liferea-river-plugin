@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 DEST ?= $(or $(XDG_DATA_HOME),$(HOME)/.local/share)/liferea/plugins/liferea-river
 
 help:
@@ -7,10 +10,7 @@ help:
 	@echo "make test       run the unit tests"
 
 install: uninstall
-	rsync -a --exclude __pycache__ plugin/ $(DEST)/
-	# mkdir -p $(DEST)
-	# cp -r plugin/. $(DEST)/
-	# find $(DEST) -name __pycache__ -prune -exec rm -r {} +
+	rsync --mkpath -a --exclude __pycache__ plugin/ LICENSE $(DEST)/
 
 link: uninstall
 	mkdir -p $(dir $(DEST))

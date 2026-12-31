@@ -76,3 +76,17 @@ part of the interface.
     tests/e2e.py                 # drives Chromium against it; needs uv
 
 `dev/run-isolated` leaves your own Liferea alone, even while it is running.
+
+## License
+
+Copyright © 2026 Brett Viren
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It comes without any warranty. See [LICENSE](LICENSE).
+
+If you change it and let others use it over a network, the license requires you
+to offer them your changed source. The *Source code* link below the subscription
+list does that: it downloads the plugin's files as they are installed. Keep the
+link, and keep the notice next to it.

@@ -1,4 +1,7 @@
 #!/usr/bin/env -S uv run --script
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
 # /// script
 # dependencies = ["playwright"]
 # ///
@@ -91,6 +94,9 @@ def test_home(page):
     expect(page.locator(".box")).to_have_count(3)
     expect(page.locator("#places .row").nth(1)).to_contain_text("(78)")
     expect(page).to_have_title("Liferea River (78)")
+    with page.expect_download() as download:
+        page.get_by_role("link", name="Source code").click()
+    assert download.value.suggested_filename == "liferea-river.tar.gz"
     shot(page, "home")
 
 

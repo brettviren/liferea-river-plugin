@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Brett Viren
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // The river: one stream of items, in expanded or list view.
 
 import {$, attempt, get, h, longDate, post, shortDate} from './util.js';

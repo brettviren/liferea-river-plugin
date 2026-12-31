@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Brett Viren
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // The feed list, preferences and read state, kept in step with Liferea.
 
 import {attempt, get, notice, post} from './util.js';

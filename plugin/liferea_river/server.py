@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Brett Viren
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """The HTTP server.
 
 Any web site the user visits can make their browser send requests here, so
@@ -14,12 +17,14 @@ Content-Security-Policy keeps anything that slips through from running.
 import base64
 import hmac
 import http.server
+import io
 import ipaddress
 import json
 import logging
 import pathlib
 import re
 import socket
+import tarfile
 import threading
 from urllib.parse import parse_qsl, urlsplit
 
@@ -35,6 +40,27 @@ VIDEO_HOSTS = "https://www.youtube-nocookie.com https://player.vimeo.com"
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
        "img-src * data:; media-src *; manifest-src 'self'; "
        f"frame-src {VIDEO_HOSTS}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+def source_archive():
+    """This program as it is running here, as a gzipped tar file.
+
+    The AGPL (section 13) entitles everyone who uses a modified version over
+    the network to its source. There is no build step, so the installed files
+    are that source, whatever was changed in them.
+    """
+    package = pathlib.Path(__file__).resolve().parent
+    root = package.parent
+    files = [*sorted(root.glob("liferea_river_plugin.*")), *sorted(package.rglob("*"))]
+    # `make install` puts the licence next to the package, a checkout has it one up.
+    files += [f for f in (root / "LICENSE", root.parent / "LICENSE") if f.is_file()][:1]
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        for file in files:
+            name = file.relative_to(root) if file.is_relative_to(root) else pathlib.Path(file.name)
+            if file.is_file() and "__pycache__" not in name.parts:
+                archive.add(file, f"liferea-river/{name}")
+    return buffer.getvalue()
 
 
 class Server(http.server.ThreadingHTTPServer):
@@ -160,6 +186,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 self._json(404, {"error": "no such call"})
         elif url.path.startswith("/favicon/"):
             self._favicon(url.path[9:])
+        elif url.path == "/source.tar.gz":
+            self._send(200, source_archive(), "application/gzip", [("Cache-Control", "no-cache")])
         else:
             self._file(self.server.files.get(url.path[1:] or "index.html"), "no-cache")
 
