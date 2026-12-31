@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liferea River</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="feed.svg">
+<link rel="stylesheet" href="reader.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="top">
+  <button id="nav-toggle" title="Show or hide the subscription list (u)" aria-label="Subscription list">☰</button>
+  <a id="logo" href="#home">Liferea <b>River</b></a>
+  <form id="search" role="search">
+    <input id="search-text" type="search" placeholder="Search your items" aria-label="Search" autocomplete="off">
+    <select id="search-scope" aria-label="Search in"></select>
+    <button title="Search">Search</button>
+  </form>
+  <span id="status" role="status" hidden></span>
+  <button id="help" title="Keyboard shortcuts (?)">?</button>
+  <button id="settings" title="Settings">⚙</button>
+</header>
+<div id="main">
+  <nav id="nav" aria-label="Subscriptions">
+    <button id="subscribe" title="Add a subscription (a)">Subscribe</button>
+    <ul id="places"></ul>
+    <h2><span>Subscriptions</span><button id="tree-menu" class="arrow" aria-label="Subscription list options">▾</button></h2>
+    <ul id="tree"></ul>
+  </nav>
+  <main id="viewer">
+    <div id="bar" role="toolbar" aria-label="Item list">
+      <button id="refresh" title="Refresh (r)">⟳</button>
+      <span class="group" id="show">
+        <button id="show-new" title="Show only new items">New items</button>
+        <button id="show-all" title="Show all items">All items</button>
+      </span>
+      <span class="group">
+        <button id="mark-all" title="Mark all as read (Shift+A)">Mark all as read</button>
+        <button id="mark-menu" class="arrow" aria-label="Mark older items as read">▾</button>
+      </span>
+      <button id="node-menu">Feed settings… ▾</button>
+      <span class="space"></span>
+      <span class="group" id="view">
+        <button id="view-expanded" title="Expanded view (1)" aria-label="Expanded view">▤</button>
+        <button id="view-list" title="List view (2)" aria-label="List view">☰</button>
+      </span>
+      <span class="group">
+        <button id="prev" title="Previous item (k)" aria-label="Previous item">▲</button>
+        <button id="next" title="Next item (j)" aria-label="Next item">▼</button>
+      </span>
+    </div>
+    <div id="scroll" tabindex="-1">
+      <h1 id="heading"></h1>
+      <div id="entries"></div>
+      <div id="filler"></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

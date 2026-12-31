@@ -1,0 +1,10 @@
+[Plugin]
+Module=liferea_river_plugin
+Loader=python3
+Icon=applications-internet
+IAge=2
+Name=River (web reader)
+Description=Serves a Google Reader style web interface to your Liferea feeds: river of news, mark as read on scroll, j/k navigation.
+Authors=Brett Viren
+Copyright=Copyright © 2026 Brett Viren
+Website=http://127.0.0.1:8980/

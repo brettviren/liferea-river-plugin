@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Run Liferea with this plugin on synthetic feeds, apart from your own
+# profile, settings, session bus and running Liferea.
+#
+#   dev/run-isolated [DIR]     DIR defaults to a new temporary directory
+#
+# RIVER_PORT (default 8981) is the port of the web UI, the next one serves the
+# feeds. Runs until interrupted. Needs a display; use xvfb-run without one.
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/.." && pwd)
+dir=${1:-$(mktemp -d)}
+port=${RIVER_PORT:-8981}
+feeds=$((port + 1))
+mkdir -p "$dir"/{config/liferea/plugins/river,config/glib-2.0/settings,data/liferea/plugins,cache,feeds}
+export XDG_CONFIG_HOME=$dir/config XDG_DATA_HOME=$dir/data XDG_CACHE_HOME=$dir/cache
+export GSETTINGS_BACKEND=keyfile PYTHONDONTWRITEBYTECODE=1
+
+if [ ! -e "$dir/config/liferea/feedlist.opml" ]; then
+    python3 "$repo/dev/make_fixtures.py" "$dir/feeds" "http://127.0.0.1:$feeds"
+    mv "$dir/feeds/feedlist.opml" "$dir/config/liferea/"
+fi
+printf '[server]\nport = %s\n' "$port" > "$dir/config/liferea/plugins/river/river.ini"
+cat > "$dir/config/glib-2.0/settings/keyfile" <<EOF
+[org/gnome/liferea/plugins]
+active-plugins=['liferea_river_plugin']
+EOF
+ln -sfn "$repo/plugin" "$dir/data/liferea/plugins/liferea-river"
+
+python3 -m http.server --bind 127.0.0.1 --directory "$dir/feeds" "$feeds" >/dev/null 2>&1 &
+trap 'kill %1' EXIT
+echo "profile: $dir"
+dbus-run-session -- liferea
